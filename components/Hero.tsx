@@ -83,9 +83,9 @@ export default function Hero() {
               Start a Project
             </span>
           </Link>
-          <Link href="#delivery-pod" className="pill pill-light">
-            <span className="pill-label" data-label="Build Your Own Tech Team">
-              Build Your Own Tech Team
+          <Link href="#projects" className="pill pill-light">
+            <span className="pill-label" data-label="Check our work">
+              Check our work
             </span>
           </Link>
         </div>
