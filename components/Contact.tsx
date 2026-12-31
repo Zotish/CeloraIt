@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { CONTACT_LIMITS } from '@/data/contact';
 
 interface ContactProps {
   initialService?: string;
@@ -146,6 +147,7 @@ export default function Contact({
                     id="contact-name"
                     className="form-control"
                     placeholder="e.g. Rahim Mia"
+                    maxLength={CONTACT_LIMITS.name}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -160,6 +162,7 @@ export default function Contact({
                     id="contact-email"
                     className="form-control"
                     placeholder="e.g. name@company.com"
+                    maxLength={CONTACT_LIMITS.email}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -196,6 +199,7 @@ export default function Contact({
                     id="contact-budget"
                     className="form-control"
                     placeholder="e.g. $5,000 - $15,000"
+                    maxLength={CONTACT_LIMITS.budget}
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                   />
@@ -210,6 +214,7 @@ export default function Contact({
                   id="contact-message"
                   className="form-control"
                   placeholder="Briefly describe what you're building, target audience, and key features..."
+                  maxLength={CONTACT_LIMITS.message}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required

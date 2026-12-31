@@ -3,7 +3,7 @@
 Modern Bangladesh-based software company building scalable digital products, SaaS platforms, ERP systems, AI-enabled automation, mobile apps, and cloud solutions.
 
 ## Tech Stack
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript / React 18+
 - **Styling:** Vanilla CSS design tokens & modular components
 - **Typography:** Google Fonts (`Plus Jakarta Sans` & `JetBrains Mono`)

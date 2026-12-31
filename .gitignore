@@ -22,8 +22,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
-.env*.local
+# local env files (passwords and keys must never reach GitHub)
+.env*
 
 # vercel
 .vercel
