@@ -7,8 +7,9 @@ import './booking.css';
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Start a Project — CeloraIT',
+  title: BOOKING.title,
   description: `Pick a time for a ${BOOKING.minutes}-minute ${BOOKING.place} call with the CeloraIT team about your project.`,
+  alternates: { canonical: '/start-a-project' },
 };
 
 export const viewport: Viewport = {

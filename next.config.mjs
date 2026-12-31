@@ -19,6 +19,17 @@ const nextConfig = {
   reactStrictMode: true,
   // The site has no images that need resizing, so the public image service stays off.
   images: { unoptimized: true },
+  // One address for every page: Google would otherwise see celorait.com and www.celorait.com as two copies.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'celorait.com' }],
+        destination: 'https://www.celorait.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

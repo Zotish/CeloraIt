@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { SITE } from '@/data/site';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -23,47 +24,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'CeloraIT — Software, SaaS, ERP, AI, Cloud & Mobile Apps',
-  description:
-    'CeloraIT is a modern Bangladesh-based software company building scalable digital products, SaaS platforms, ERP systems, AI-enabled automation, mobile apps, and cloud solutions.',
-  keywords: [
-    'CeloraIT',
-    'software company Bangladesh',
-    'SaaS development',
-    'ERP solutions',
-    'AI automation',
-    'Mobile App development',
-    'Flutter',
-    'Next.js',
-    'Custom Blockchain',
-    'tech team for startups',
-  ],
-  authors: [{ name: 'CeloraIT' }],
-  metadataBase: new URL('https://www.celorait.com'),
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    type: 'website',
-    url: 'https://www.celorait.com/',
-    title: 'CeloraIT — Next-Gen Software, SaaS & AI Engineering',
-    description:
-      'Building scalable digital products, SaaS platforms, ERP systems, and AI-enabled automation for startups and growing businesses.',
-    siteName: 'CeloraIT',
-    images: [
-      {
-        url: '/assets/logo.svg',
-        width: 320,
-        height: 80,
-        alt: 'CeloraIT Logo',
-      },
-    ],
-  },
-  icons: {
-    icon: '/assets/logo.svg',
-    shortcut: '/assets/logo.svg',
-    apple: '/assets/logo.svg',
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.title, template: `%s — ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name }],
+  openGraph: { type: 'website', siteName: SITE.name },
 };
 
 export default function RootLayout({
