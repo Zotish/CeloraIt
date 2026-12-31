@@ -377,8 +377,7 @@ button, input, textarea, select {
 .dock-brand:focus-visible,
 .dock-toggle:focus-visible,
 .dock-link:focus-visible,
-.dock-email:focus-visible,
-.hero-motion-toggle:focus-visible {
+.dock-email:focus-visible {
   outline: 3px solid var(--accent-secondary);
   outline-offset: 3px;
 }
@@ -645,26 +644,6 @@ button, input, textarea, select {
   margin-top: 40px;
 }
 
-.hero-motion-toggle {
-  position: absolute;
-  z-index: 2;
-  right: clamp(16px, 2vw, 32px);
-  bottom: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.hero-motion-toggle:hover {
-  background: #ffffff;
-}
-
 .hero-rise {
   animation: hero-rise 1s var(--ease-out) backwards;
 }
@@ -703,10 +682,6 @@ button, input, textarea, select {
   }
   .hero-actions .pill {
     height: 56px;
-  }
-  .hero-motion-toggle {
-    bottom: 100px;
-    right: 20px;
   }
 }
 

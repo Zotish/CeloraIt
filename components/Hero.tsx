@@ -6,13 +6,13 @@ import Link from 'next/link';
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [allowsMotion, setAllowsMotion] = useState(true);
   const [isInView, setIsInView] = useState(true);
 
-  // Visitors who ask their device for less motion start on the still image.
+  // Visitors who ask their device for less motion see the still image instead of the video.
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => setIsPlaying(!query.matches);
+    const apply = () => setAllowsMotion(!query.matches);
     apply();
     query.addEventListener('change', apply);
     return () => query.removeEventListener('change', apply);
@@ -26,7 +26,7 @@ export default function Hero() {
     return () => observer.disconnect();
   }, []);
 
-  const isRunning = isPlaying && isInView;
+  const isRunning = allowsMotion && isInView;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -90,17 +90,6 @@ export default function Hero() {
           </Link>
         </div>
       </div>
-
-      <button
-        type="button"
-        className="hero-motion-toggle"
-        onClick={() => setIsPlaying((playing) => !playing)}
-        aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-      >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d={isPlaying ? 'M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z' : 'M4 2.5l9 5.5-9 5.5z'} />
-        </svg>
-      </button>
     </section>
   );
 }
