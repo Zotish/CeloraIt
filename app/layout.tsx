@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   authors: [{ name: SITE.name }],
   openGraph: { type: 'website', siteName: SITE.name },
+  // Proves to Google Search Console that this site is ours. Removing it ends the access.
+  verification: { google: 'IYJ1zRQgF75MCrDoc_XGMovXpjTHK9fJeVn0C12EHN8' },
 };
 
 export default function RootLayout({
