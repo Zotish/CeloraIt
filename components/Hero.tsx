@@ -78,9 +78,9 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions hero-rise">
-          <Link href="#projects" className="pill pill-dark">
-            <span className="pill-label" data-label="Explore Flagship Projects">
-              Explore Flagship Projects
+          <Link href="/start-a-project" className="pill pill-dark">
+            <span className="pill-label" data-label="Start a Project">
+              Start a Project
             </span>
           </Link>
           <Link href="#delivery-pod" className="pill pill-light">
