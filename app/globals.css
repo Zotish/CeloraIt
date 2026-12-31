@@ -549,11 +549,11 @@ button, input, textarea, select {
 .hero {
   position: relative;
   display: flex;
-  align-items: flex-start;
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(166px, 12vh + 78px, 258px) 24px 140px;
+  /* The bottom space holds the floating menu (84px) and a 20px gap above it. */
+  padding: clamp(166px, 12vh + 78px, 258px) 24px 104px;
   overflow: hidden;
   background: #eef1f3;
   text-align: center;
@@ -591,11 +591,11 @@ button, input, textarea, select {
 }
 
 /* An even veil over the sky: the same strength from edge to edge, ending just below the text so the trees stay clear. */
-.hero-content::before {
+.hero-text::before {
   content: '';
   position: absolute;
   top: -50vh;
-  bottom: var(--veil-bottom, 10px);
+  bottom: var(--veil-bottom, -90px);
   left: calc(50% - 50vw);
   z-index: -1;
   width: 100vw;
@@ -611,6 +611,14 @@ button, input, textarea, select {
   align-items: center;
   width: 100%;
   max-width: 1240px;
+}
+
+.hero-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .hero-title {
@@ -636,20 +644,22 @@ button, input, textarea, select {
   text-shadow: 0 0 3px #d3dde3, 0 0 6px #d3dde3, 0 0 12px #d3dde3;
 }
 
+/* Sits at the bottom of the hero, just above the floating menu. */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px 20px;
-  margin-top: 40px;
+  margin-top: auto;
+  padding-top: 40px;
 }
 
 .hero-rise {
   animation: hero-rise 1s var(--ease-out) backwards;
 }
 
-.hero-rise:nth-child(2) { animation-delay: 0.1s; }
-.hero-rise:nth-child(3) { animation-delay: 0.18s; }
+.hero-description { animation-delay: 0.1s; }
+.hero-actions { animation-delay: 0.18s; }
 
 @keyframes hero-rise {
   from {
@@ -674,8 +684,8 @@ button, input, textarea, select {
     padding: 0 20px;
   }
   .hero {
-    --veil-bottom: 60px;
-    padding: 182px 20px 120px;
+    --veil-bottom: -108px;
+    padding: 182px 20px 104px;
   }
   .hero-media video {
     top: 12%;

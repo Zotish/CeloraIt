@@ -70,12 +70,14 @@ export default function Hero() {
       </div>
 
       <div className="hero-content">
-        <h1 className="hero-title hero-rise">We turn business ideas into real software and automation</h1>
+        <div className="hero-text">
+          <h1 className="hero-title hero-rise">We turn business ideas into real software and automation</h1>
 
-        <p className="hero-description hero-rise">
-          CeloraIT designs and builds SaaS platforms, ERP systems, mobile apps and AI automation for startups and
-          growing businesses.
-        </p>
+          <p className="hero-description hero-rise">
+            CeloraIT designs and builds SaaS platforms, ERP systems, mobile apps and AI automation for startups and
+            growing businesses.
+          </p>
+        </div>
 
         <div className="hero-actions hero-rise">
           <Link href="/start-a-project" className="pill pill-dark">
