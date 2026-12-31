@@ -1,102 +1,142 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Logo from '@/components/Logo';
+import { CELORA_PROJECTS } from '@/data/projects';
 
-interface NavbarProps {
-  onEstimatorClick?: () => void;
-}
+const MENU_LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'projects', label: 'Projects', count: CELORA_PROJECTS.length },
+  { id: 'tech-stack', label: 'Tech Stack' },
+  { id: 'delivery-pod', label: 'Delivery Pods' },
+  { id: 'team', label: 'Team' },
+  { id: 'estimator', label: 'Scope Calculator' },
+];
 
-export default function Navbar({ onEstimatorClick }: NavbarProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+const SECTION_IDS = ['hero', ...MENU_LINKS.map((link) => link.id), 'contact'];
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('hero');
+  const dockRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(100, Math.round((window.scrollY / scrollable) * 100)) : 0);
 
-      const sections = ['hero', 'about', 'services', 'projects', 'tech-stack', 'delivery-pod', 'team', 'estimator', 'contact'];
-      const scrollPosition = window.scrollY + 140;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
+      const position = window.scrollY + 140;
+      const current = SECTION_IDS.find((id) => {
+        const section = document.getElementById(id);
+        return section && position >= section.offsetTop && position < section.offsetTop + section.offsetHeight;
+      });
+      if (current) setActiveSection(current);
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const closeMobile = () => setIsMobileOpen(false);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!dockRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen]);
+
+  const close = () => setIsOpen(false);
 
   return (
-    <header className={`site-header ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="container nav-container">
-        <Link href="#hero" className="brand-logo-link" aria-label="CeloraIT Home" onClick={closeMobile}>
-          <Image
-            src="/assets/logo.svg"
-            alt="CeloraIT Logo"
-            width={160}
-            height={42}
-            priority
-            unoptimized
-          />
+    <>
+      <header className="topbar">
+        <Link href="#hero" className="topbar-brand" aria-label="CeloraIT home">
+          <Logo height={36} />
+          <span>
+            Celora<span className="topbar-brand-accent">IT</span>
+          </span>
         </Link>
-
-        <nav className="nav-links" aria-label="Main Navigation">
-          <Link href="#about" className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}>About</Link>
-          <Link href="#services" className={`nav-link ${activeSection === 'services' ? 'active' : ''}`}>Services</Link>
-          <Link href="#projects" className={`nav-link ${activeSection === 'projects' ? 'active' : ''}`}>Projects</Link>
-          <Link href="#tech-stack" className={`nav-link ${activeSection === 'tech-stack' ? 'active' : ''}`}>Tech Stack</Link>
-          <Link href="#delivery-pod" className={`nav-link ${activeSection === 'delivery-pod' ? 'active' : ''}`}>Delivery Pods</Link>
-          <Link href="#team" className={`nav-link ${activeSection === 'team' ? 'active' : ''}`}>Team</Link>
-          <Link href="#estimator" className={`nav-link ${activeSection === 'estimator' ? 'active' : ''}`}>Estimator</Link>
-          <Link href="#contact" className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`}>Contact</Link>
-        </nav>
-
-        <div className="nav-actions">
-          <Link href="#estimator" className="btn btn-secondary btn-sm" onClick={onEstimatorClick}>
-            Scope Calculator
-          </Link>
-          <Link href="#contact" className="btn btn-primary btn-sm">
+        <Link href="#contact" className="pill pill-dark pill-sm">
+          <span className="pill-label" data-label="Get In Touch">
             Get In Touch
+          </span>
+        </Link>
+      </header>
+
+      <div className={`dock-backdrop ${isOpen ? 'is-open' : ''}`} aria-hidden="true" />
+
+      <div className={`dock ${isOpen ? 'is-open' : ''}`} ref={dockRef}>
+        <div className="dock-bar">
+          <Link href="#hero" className="dock-brand" aria-label="Back to top" onClick={close}>
+            <Logo height={28} />
           </Link>
+          <span className="dock-progress" aria-hidden="true">
+            {progress}%
+          </span>
           <button
-            className="mobile-menu-btn"
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            aria-label="Toggle Mobile Navigation"
+            type="button"
+            className="dock-toggle"
+            ref={toggleRef}
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="site-menu"
           >
-            {isMobileOpen ? '✕' : '☰'}
+            <span className="dock-icon" aria-hidden="true" />
+            {isOpen ? 'Close' : 'Menu'}
           </button>
         </div>
-      </div>
 
-      {/* Mobile Navigation Drawer */}
-      <div className={`mobile-nav-drawer ${isMobileOpen ? 'open' : ''}`} id="mobile-nav-drawer">
-        <Link href="#about" className="mobile-nav-link" onClick={closeMobile}>About Us</Link>
-        <Link href="#services" className="mobile-nav-link" onClick={closeMobile}>Services</Link>
-        <Link href="#projects" className="mobile-nav-link" onClick={closeMobile}>Flagship Projects</Link>
-        <Link href="#tech-stack" className="mobile-nav-link" onClick={closeMobile}>Tech Stack</Link>
-        <Link href="#delivery-pod" className="mobile-nav-link" onClick={closeMobile}>Delivery Pods</Link>
-        <Link href="#team" className="mobile-nav-link" onClick={closeMobile}>Our Team</Link>
-        <Link href="#estimator" className="mobile-nav-link" onClick={closeMobile}>Cost Estimator</Link>
-        <Link href="#contact" className="mobile-nav-link" onClick={closeMobile}>Contact Us</Link>
-        <div style={{ marginTop: '10px' }}>
-          <Link href="#contact" className="btn btn-primary" style={{ width: '100%' }} onClick={closeMobile}>
-            Start a Project
-          </Link>
-        </div>
+        <nav className="dock-panel" id="site-menu" aria-label="Main">
+          <ul className="dock-links">
+            {MENU_LINKS.map((link) => (
+              <li key={link.id}>
+                <Link
+                  href={`#${link.id}`}
+                  className={`dock-link ${activeSection === link.id ? 'is-active' : ''}`}
+                  onClick={close}
+                >
+                  {link.label}
+                  {link.count ? <sup>{link.count}</sup> : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="dock-footer">
+            <Link href="#contact" className="pill pill-dark pill-sm" onClick={close}>
+              <span className="pill-label" data-label="Get In Touch">
+                Get In Touch
+              </span>
+            </Link>
+            <a href="mailto:info@celorait.com" className="dock-email">
+              info@celorait.com
+            </a>
+          </div>
+        </nav>
       </div>
-    </header>
+    </>
   );
 }
